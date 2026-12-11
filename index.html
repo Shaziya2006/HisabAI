@@ -1,0 +1,1151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HisabAI - Smart Bookkeeping</title>
+
+<style>
+:root {
+  --green:#087f5b;
+  --dark:#103c30;
+  --mint:#e8f7ef;
+  --bg:#f4f7f5;
+  --red:#dc5656;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:#172b25;
+  font-family:Arial,sans-serif;
+}
+
+header {
+  background:white;
+  padding:18px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #ddd;
+}
+
+.brand {
+  font-size:26px;
+  font-weight:900;
+  color:var(--green);
+}
+
+.brand span { color:#172b25; }
+
+main {
+  max-width:1050px;
+  margin:auto;
+  padding:25px 18px;
+}
+
+h1 { font-size:27px; }
+h2 { font-size:19px; margin-top:28px; }
+
+.card {
+  background:white;
+  padding:19px;
+  border-radius:15px;
+  border:1px solid #e4ece7;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+}
+
+.metric {
+  font-size:24px;
+  font-weight:bold;
+  margin-top:10px;
+  overflow-wrap:anywhere;
+}
+
+.muted {
+  color:#78867e;
+  font-size:13px;
+}
+
+button {
+  border:0;
+  border-radius:10px;
+  padding:12px 16px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+button:disabled {
+  opacity:.55;
+  cursor:not-allowed;
+}
+
+.primary {
+  background:var(--green);
+  color:white;
+}
+
+.secondary {
+  background:var(--mint);
+  color:var(--green);
+}
+
+input,select {
+  width:100%;
+  padding:12px;
+  border:1px solid #dce5df;
+  border-radius:9px;
+  background:white;
+  font-size:14px;
+}
+
+label {
+  display:block;
+  font-size:12px;
+  color:#78867e;
+  margin-bottom:7px;
+}
+
+.field { margin-bottom:14px; }
+
+.formgrid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.full { grid-column:1/-1; }
+
+.voice {
+  background:var(--dark);
+  color:white;
+  text-align:center;
+  padding:25px;
+  border-radius:18px;
+  margin-top:22px;
+}
+
+.voice h2 { margin:0; }
+
+.voice p {
+  color:#c4e6d6;
+  font-size:13px;
+}
+
+.voice select {
+  max-width:240px;
+  margin:10px auto;
+}
+
+.mic {
+  width:75px;
+  height:75px;
+  border-radius:50%;
+  background:#1db77d;
+  color:white;
+  font-size:28px;
+}
+
+.mic.active { background:#e65d5d; }
+
+.tabs {
+  display:flex;
+  gap:8px;
+  margin:15px 0;
+  flex-wrap:wrap;
+}
+
+.tabs button { background:white; }
+
+.tabs button.active {
+  background:var(--green);
+  color:white;
+}
+
+.tablewrap { overflow-x:auto; }
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  font-size:13px;
+  white-space:nowrap;
+}
+
+td,th {
+  padding:12px;
+  border-bottom:1px solid #eee;
+  text-align:left;
+}
+
+th { color:#78867e; }
+
+.delete {
+  background:none;
+  color:var(--red);
+}
+
+.login {
+  max-width:420px;
+  margin:50px auto;
+  padding:25px;
+}
+
+.hidden { display:none!important; }
+
+.notice {
+  background:#fff8e5;
+  color:#795b12;
+  padding:12px;
+  border-radius:9px;
+  font-size:12px;
+}
+
+footer {
+  text-align:center;
+  color:#78867e;
+  padding:25px;
+  font-size:12px;
+}
+
+@media(max-width:650px) {
+  .grid { grid-template-columns:1fr 1fr; }
+  .formgrid { grid-template-columns:1fr; }
+  .full { grid-column:auto; }
+  .metric { font-size:20px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">◈ Hisab<span>AI</span></div>
+  <button id="logout" class="secondary hidden">Logout</button>
+</header>
+
+<!-- LOGIN AND SIGNUP -->
+
+<section id="loginScreen" class="card login">
+
+  <div style="text-align:center">
+    <div class="brand">◈ Hisab<span>AI</span></div>
+    <p class="muted">Smart bookkeeping for Indian businesses</p>
+  </div>
+
+  <div class="field">
+    <label>Business name</label>
+    <input id="shopName" placeholder="My General Store">
+  </div>
+
+  <div class="field">
+    <label>Email address</label>
+    <input id="email" type="email"
+      placeholder="you@example.com"
+      autocomplete="email">
+  </div>
+
+  <div class="field">
+    <label>Password</label>
+    <input id="password" type="password"
+      placeholder="Minimum 6 characters"
+      autocomplete="current-password">
+  </div>
+
+  <button class="primary" id="loginBtn"
+    style="width:100%;margin-bottom:10px">
+    Log In
+  </button>
+
+  <button class="secondary" id="signupBtn"
+    style="width:100%">
+    Create New Account
+  </button>
+
+  <p id="authMessage" class="muted"
+    style="text-align:center;margin-top:15px">
+    Secure cloud bookkeeping for your business.
+  </p>
+
+  <p class="muted" style="text-align:center">
+    English · हिंदी · ಕನ್ನಡ
+  </p>
+
+</section>
+
+<!-- MAIN APPLICATION -->
+
+<div id="app" class="hidden">
+
+<main>
+
+<h1 id="greeting">Welcome!</h1>
+<p class="muted">Your business finances, simplified.</p>
+
+<!-- DASHBOARD -->
+
+<div class="grid">
+
+  <div class="card">
+    <div class="muted">Total Sales</div>
+    <div class="metric" id="sales">₹0</div>
+  </div>
+
+  <div class="card">
+    <div class="muted">Expenses</div>
+    <div class="metric" id="expenses">₹0</div>
+  </div>
+
+  <div class="card">
+    <div class="muted">Profit / Loss</div>
+    <div class="metric" id="profit">₹0</div>
+  </div>
+
+  <div class="card">
+    <div class="muted">Estimated GST</div>
+    <div class="metric" id="gst">₹0</div>
+  </div>
+
+</div>
+
+<!-- VOICE BOOKKEEPING -->
+
+<section class="voice">
+
+  <h2>🎙️ Talk to HisabAI</h2>
+
+  <p>Speak in English, Hindi or Kannada.</p>
+
+  <button id="mic" class="mic">🎙️</button>
+
+  <div id="voiceStatus" style="margin:12px">
+    Tap microphone to speak
+  </div>
+
+  <select id="language">
+    <option value="en-IN">English</option>
+    <option value="hi-IN">Hindi - हिन्दी</option>
+    <option value="kn-IN">Kannada - ಕನ್ನಡ</option>
+  </select>
+
+  <p>Example: "Today I sold goods for 500 rupees"</p>
+
+</section>
+
+<!-- ADD TRANSACTION -->
+
+<h2>➕ Add Transaction</h2>
+
+<div class="card">
+
+<form id="transactionForm" class="formgrid">
+
+  <div class="field">
+    <label>Type</label>
+    <select id="type">
+      <option value="sale">Sale / Income</option>
+      <option value="expense">Expense</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label>Amount (₹)</label>
+    <input id="amount" type="number"
+      min="0.01" step="0.01"
+      required placeholder="500">
+  </div>
+
+  <div class="field">
+    <label>Description</label>
+    <input id="description"
+      required placeholder="Product sale">
+  </div>
+
+  <div class="field">
+    <label>GST rate</label>
+    <select id="rate">
+      <option value="0">0%</option>
+      <option value="5">5%</option>
+      <option value="12">12%</option>
+      <option value="18">18%</option>
+      <option value="28">28%</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label>Date</label>
+    <input id="date" type="date" required>
+  </div>
+
+  <div class="field">
+    <label>Payment method</label>
+    <select id="payment">
+      <option>Cash</option>
+      <option>UPI</option>
+      <option>Card</option>
+      <option>Bank Transfer</option>
+      <option>Credit</option>
+    </select>
+  </div>
+
+  <div class="full">
+    <button class="primary"
+      id="saveBtn" style="width:100%">
+      Save Transaction
+    </button>
+  </div>
+
+</form>
+
+</div>
+
+<!-- TRANSACTION HISTORY -->
+
+<h2>📒 Transaction History</h2>
+
+<div class="tabs">
+  <button class="active" data-filter="all">All</button>
+  <button data-filter="sale">Sales</button>
+  <button data-filter="expense">Expenses</button>
+</div>
+
+<div class="card tablewrap">
+
+<table>
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>Description</th>
+      <th>Type</th>
+      <th>Amount</th>
+      <th>GST</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+
+  <tbody id="transactions"></tbody>
+</table>
+
+</div>
+
+<!-- FINANCIAL REPORTS -->
+
+<h2>📊 Financial Reports</h2>
+
+<div class="grid">
+
+  <div class="card">
+    <div class="muted">Output GST</div>
+    <div class="metric" id="outputGST">₹0</div>
+  </div>
+
+  <div class="card">
+    <div class="muted">Input GST</div>
+    <div class="metric" id="inputGST">₹0</div>
+  </div>
+
+  <div class="card">
+    <div class="muted">Net GST</div>
+    <div class="metric" id="netGST">₹0</div>
+  </div>
+
+  <div class="card">
+    <div class="muted">Transactions</div>
+    <div class="metric" id="count">0</div>
+  </div>
+
+</div>
+
+<div style="display:flex;gap:10px;margin-top:15px;flex-wrap:wrap">
+
+  <button class="primary" id="export">
+    ⬇ Export CSV
+  </button>
+
+  <button class="secondary" id="speakReport">
+    🔊 Read Report
+  </button>
+
+</div>
+
+<div class="notice" style="margin-top:20px">
+  GST values are estimates for bookkeeping purposes,
+  not statutory tax calculations.
+</div>
+
+<footer>
+  HisabAI © 2026 · Smart Bookkeeping for India
+</footer>
+
+</main>
+</div>
+
+<!-- SUPABASE LIBRARY -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+// ========================================
+// SUPABASE CONFIGURATION
+// ========================================
+
+const SUPABASE_URL =
+  "https://jsgbhohrssrlhqerspga.supabase.co";
+
+const SUPABASE_ANON_KEY =
+  "sb_publishable_1iQidNIYyIbwM50UXiYlpw_flcmDvVN";
+
+const sbClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+
+// ========================================
+// APPLICATION STATE
+// ========================================
+
+const $ = id => document.getElementById(id);
+
+let user = null;
+let records = [];
+let filter = "all";
+let recognition = null;
+let busy = false;
+
+function localDate() {
+  const d = new Date();
+  const offset = d.getTimezoneOffset() * 60000;
+  return new Date(d.getTime() - offset)
+    .toISOString().slice(0,10);
+}
+
+function money(value) {
+  return "₹" + Number(value || 0).toLocaleString(
+    "en-IN",
+    { maximumFractionDigits:2 }
+  );
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g,c=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[c]);
+}
+
+// ========================================
+// AUTHENTICATION
+// ========================================
+
+function authMessage(message) {
+  $("authMessage").textContent = message;
+}
+
+async function startApp(authUser) {
+
+  user = authUser;
+
+  const name =
+    authUser.user_metadata?.business_name ||
+    authUser.email?.split("@")[0] ||
+    "Business";
+
+  $("loginScreen").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  $("logout").classList.remove("hidden");
+
+  $("greeting").textContent =
+    "Welcome, " + name + "! 👋";
+
+  await loadRecords();
+}
+
+// CREATE ACCOUNT
+
+$("signupBtn").onclick = async () => {
+
+  if (busy) return;
+
+  const name = $("shopName").value.trim();
+  const email = $("email").value.trim();
+  const password = $("password").value;
+
+  if (!name || !email || password.length < 6) {
+    authMessage(
+      "Enter your business name, email and password (minimum 6 characters)."
+    );
+    return;
+  }
+
+  busy = true;
+  $("signupBtn").disabled = true;
+
+  const { data, error } = await sbClient.auth.signUp({
+    email,
+    password,
+    options: {
+      data: {
+        business_name: name
+      }
+    }
+  });
+
+  busy = false;
+  $("signupBtn").disabled = false;
+
+  if (error) {
+    authMessage(error.message);
+    return;
+  }
+
+  if (data.session) {
+    authMessage("Account created successfully!");
+    await startApp(data.user);
+  } else {
+    authMessage(
+      "Account created! Check your email to confirm your account, then log in."
+    );
+  }
+};
+
+// LOGIN
+
+$("loginBtn").onclick = async () => {
+
+  if (busy) return;
+
+  const email = $("email").value.trim();
+  const password = $("password").value;
+
+  if (!email || !password) {
+    authMessage("Enter your email and password.");
+    return;
+  }
+
+  busy = true;
+  $("loginBtn").disabled = true;
+
+  const { data, error } =
+    await sbClient.auth.signInWithPassword({
+      email,
+      password
+    });
+
+  busy = false;
+  $("loginBtn").disabled = false;
+
+  if (error) {
+    authMessage(error.message);
+    return;
+  }
+
+  await startApp(data.user);
+};
+
+// LOGOUT
+
+$("logout").onclick = async () => {
+
+  if (recognition) {
+    recognition.stop();
+  }
+
+  const { error } = await sbClient.auth.signOut();
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  user = null;
+  records = [];
+
+  $("app").classList.add("hidden");
+  $("logout").classList.add("hidden");
+  $("loginScreen").classList.remove("hidden");
+
+  $("password").value = "";
+  authMessage("You have logged out successfully.");
+};
+
+// ========================================
+// RESTORE SESSION
+// ========================================
+
+async function initializeApp() {
+
+  const { data, error } =
+    await sbClient.auth.getSession();
+
+  if (error) {
+    authMessage(error.message);
+    return;
+  }
+
+  if (data.session) {
+    await startApp(data.session.user);
+  }
+}
+
+// ========================================
+// LOAD TRANSACTIONS FROM SUPABASE
+// ========================================
+
+async function loadRecords() {
+
+  if (!user) return;
+
+  const currentUserId = user.id;
+
+  const { data, error } = await sbClient
+    .from("transactions")
+    .select("*")
+    .eq("user_id", currentUserId)
+    .order("date", { ascending:false });
+
+  if (error) {
+    alert("Could not load transactions: " + error.message);
+    return;
+  }
+
+  if (!user || user.id !== currentUserId) return;
+
+  records = data.map(x => ({
+    ...x,
+    amount:Number(x.amount),
+    tax:Number(x.tax),
+    rate:Number(x.rate)
+  }));
+
+  render();
+}
+
+// ========================================
+// SAVE TRANSACTION TO SUPABASE
+// ========================================
+
+async function addTransaction(data) {
+
+  if (!user) {
+    alert("Please log in first.");
+    return false;
+  }
+
+  const amount = Number(data.amount);
+  const rate = Number(data.rate || 0);
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    alert("Please enter a valid amount.");
+    return false;
+  }
+
+  if (!["sale","expense"].includes(data.type)) {
+    alert("Invalid transaction type.");
+    return false;
+  }
+
+  if (!Number.isFinite(rate) || rate < 0 || rate > 100) {
+    alert("Invalid GST rate.");
+    return false;
+  }
+
+  if (!data.description?.trim() || !data.date) {
+    alert("Please enter description and date.");
+    return false;
+  }
+
+  const transaction = {
+    user_id:user.id,
+    type:data.type,
+    amount,
+    description:data.description.trim(),
+    rate,
+    tax:Number((amount * rate / 100).toFixed(2)),
+    date:data.date,
+    payment:data.payment
+  };
+
+  const { error } = await sbClient
+    .from("transactions")
+    .insert([transaction]);
+
+  if (error) {
+    alert("Transaction save failed: " + error.message);
+    return false;
+  }
+
+  await loadRecords();
+
+  return true;
+}
+
+// ========================================
+// DASHBOARD
+// ========================================
+
+function render() {
+
+  const sales = records.filter(x=>x.type==="sale");
+  const expenses = records.filter(x=>x.type==="expense");
+
+  const totalSales = sales.reduce(
+    (s,x)=>s+x.amount,0
+  );
+
+  const totalExpenses = expenses.reduce(
+    (s,x)=>s+x.amount,0
+  );
+
+  const output = sales.reduce(
+    (s,x)=>s+x.tax,0
+  );
+
+  const input = expenses.reduce(
+    (s,x)=>s+x.tax,0
+  );
+
+  $("sales").textContent = money(totalSales);
+  $("expenses").textContent = money(totalExpenses);
+
+  $("profit").textContent =
+    money(totalSales-totalExpenses);
+
+  $("profit").style.color =
+    totalSales >= totalExpenses
+      ? "#087f5b"
+      : "#dc5656";
+
+  $("gst").textContent = money(output-input);
+  $("outputGST").textContent = money(output);
+  $("inputGST").textContent = money(input);
+  $("netGST").textContent = money(output-input);
+  $("count").textContent = records.length;
+
+  const visible = records.filter(x=>
+    filter==="all" || x.type===filter
+  );
+
+  $("transactions").innerHTML = visible.length
+    ? visible.map(x=>`
+      <tr>
+        <td>${escapeHTML(x.date)}</td>
+        <td>${escapeHTML(x.description)}</td>
+        <td>${x.type==="sale"?"Sale":"Expense"}</td>
+        <td>${money(x.amount)}</td>
+        <td>${money(x.tax)}</td>
+        <td>
+          <button class="delete"
+            data-delete="${escapeHTML(x.id)}">
+            Delete
+          </button>
+        </td>
+      </tr>
+    `).join("")
+    : '<tr><td colspan="6">No transactions yet.</td></tr>';
+}
+
+// ========================================
+// TRANSACTION FORM
+// ========================================
+
+$("date").value = localDate();
+
+$("transactionForm").onsubmit = async e => {
+
+  e.preventDefault();
+
+  if (busy) return;
+
+  busy = true;
+  $("saveBtn").disabled = true;
+
+  const success = await addTransaction({
+    type:$("type").value,
+    amount:$("amount").value,
+    description:$("description").value,
+    rate:$("rate").value,
+    date:$("date").value,
+    payment:$("payment").value
+  });
+
+  busy = false;
+  $("saveBtn").disabled = false;
+
+  if (success) {
+    $("transactionForm").reset();
+    $("date").value = localDate();
+    alert("Transaction saved successfully!");
+  }
+};
+
+// ========================================
+// DELETE TRANSACTION
+// ========================================
+
+$("transactions").onclick = async e => {
+
+  const id = e.target.dataset.delete;
+
+  if (!id || !user) return;
+
+  if (!confirm("Delete transaction?")) return;
+
+  const { error } = await sbClient
+    .from("transactions")
+    .delete()
+    .eq("id",id)
+    .eq("user_id",user.id);
+
+  if (error) {
+    alert("Delete failed: " + error.message);
+    return;
+  }
+
+  await loadRecords();
+};
+
+// ========================================
+// FILTER TRANSACTIONS
+// ========================================
+
+document.querySelectorAll("[data-filter]")
+.forEach(btn=>{
+
+  btn.onclick = () => {
+
+    filter = btn.dataset.filter;
+
+    document.querySelectorAll("[data-filter]")
+    .forEach(b=>
+      b.classList.toggle("active",b===btn)
+    );
+
+    render();
+  };
+
+});
+
+// ========================================
+// MULTILINGUAL VOICE BOOKKEEPING
+// ========================================
+
+const SpeechRecognition =
+  window.SpeechRecognition ||
+  window.webkitSpeechRecognition;
+
+function parseVoice(text) {
+
+  const match = text.match(
+    /(?:₹|rs\.?\s*)?(\d+(?:,\d{3})*(?:\.\d+)?)/i
+  );
+
+  if (!match) return null;
+
+  const amount = Number(
+    match[1].replace(/,/g,"")
+  );
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    return null;
+  }
+
+  const expenseWords =
+    /expense|spent|bought|purchase|rent|paid|खर्च|खरीदा|खरीदी|दिया|भुगतान|ಖರ್ಚು|ಖರೀದಿ|ಖರೀದಿಸಿದೆ|ಕೊಟ್ಟೆ|ಪಾವತಿಸಿದೆ/i;
+
+  return {
+    amount,
+    type:expenseWords.test(text)
+      ? "expense"
+      : "sale",
+    description:text,
+    rate:0
+  };
+}
+
+function speak(text) {
+
+  if (!("speechSynthesis" in window)) return;
+
+  speechSynthesis.cancel();
+
+  const msg = new SpeechSynthesisUtterance(text);
+  msg.lang = $("language").value;
+
+  speechSynthesis.speak(msg);
+}
+
+$("mic").onclick = () => {
+
+  if (!user) return;
+
+  if (!SpeechRecognition) {
+    $("voiceStatus").textContent =
+      "Voice recognition is not supported. Try Chrome.";
+    return;
+  }
+
+  if (recognition) {
+    recognition.stop();
+    return;
+  }
+
+  recognition = new SpeechRecognition();
+
+  recognition.lang = $("language").value;
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
+
+  $("mic").classList.add("active");
+  $("voiceStatus").textContent = "Listening...";
+
+  recognition.onresult = async e => {
+
+    const transcript =
+      e.results[0][0].transcript;
+
+    const parsed = parseVoice(transcript);
+
+    if (!parsed) {
+      $("voiceStatus").textContent =
+        "Could not identify amount. Please try again.";
+      return;
+    }
+
+    const ok = confirm(
+      "Recognized: " + transcript +
+      "\nType: " + parsed.type +
+      "\nAmount: " + money(parsed.amount) +
+      "\nSave transaction?"
+    );
+
+    if (ok) {
+
+      $("voiceStatus").textContent = "Saving...";
+
+      const success = await addTransaction({
+        ...parsed,
+        date:localDate(),
+        payment:"Cash"
+      });
+
+      if (success) {
+        $("voiceStatus").textContent =
+          "Saved successfully!";
+
+        speak("Transaction saved successfully.");
+      } else {
+        $("voiceStatus").textContent =
+          "Could not save transaction.";
+      }
+    } else {
+      $("voiceStatus").textContent =
+        "Transaction cancelled.";
+    }
+  };
+
+  recognition.onerror = e => {
+    $("voiceStatus").textContent =
+      "Voice error: " + e.error;
+  };
+
+  recognition.onend = () => {
+    $("mic").classList.remove("active");
+    recognition = null;
+  };
+
+  try {
+    recognition.start();
+  } catch (error) {
+    $("voiceStatus").textContent =
+      "Could not start microphone. Try again.";
+    $("mic").classList.remove("active");
+    recognition = null;
+  }
+};
+
+// ========================================
+// CSV EXPORT
+// ========================================
+
+$("export").onclick = () => {
+
+  const rows = [
+    ["Date","Description","Type","Amount","GST","Payment"],
+
+    ...records.map(x=>[
+      x.date,
+      x.description,
+      x.type,
+      x.amount,
+      x.tax,
+      x.payment
+    ])
+  ];
+
+  const csv = rows.map(row=>
+    row.map(v=>
+      '"' + String(v ?? "").replace(/"/g,'""') + '"'
+    ).join(",")
+  ).join("\n");
+
+  const blob = new Blob(
+    ["\uFEFF"+csv],
+    {type:"text/csv;charset=utf-8"}
+  );
+
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+
+  a.href = url;
+  a.download = "hisabai-report.csv";
+
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+
+  URL.revokeObjectURL(url);
+};
+
+// ========================================
+// SPOKEN FINANCIAL REPORT
+// ========================================
+
+$("speakReport").onclick = () => {
+
+  const sales = records
+    .filter(x=>x.type==="sale")
+    .reduce((s,x)=>s+x.amount,0);
+
+  const expenses = records
+    .filter(x=>x.type==="expense")
+    .reduce((s,x)=>s+x.amount,0);
+
+  speak(
+    "Your sales are " + sales +
+    " rupees. Your expenses are " + expenses +
+    " rupees. Your profit is " +
+    (sales-expenses) + " rupees."
+  );
+};
+
+// ========================================
+// START APPLICATION
+// ========================================
+
+initializeApp();
+
+</script>
+
+</body>
+</html>
