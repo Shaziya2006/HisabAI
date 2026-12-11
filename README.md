@@ -1,20 +1,41 @@
-Hisab Artificial Intelligence
+🤖 Hisab Artificial Intelligence
 
-Project Website: https://hisabartificialintelligence.netlify.com/
+<p align="center">
+<b>An AI-powered web project</b>
+</p>
 
-Team Members
-Name	Register Number
-Sharan Kumar	R25EF247
-Shariq Ahmed H	R25EF248
-Shashank M	R25EF249
-Shayan D A	R25EF250
-Shaziya Banu K	R25EF251
-About the Project
+<p align="center">
+<a href="https://hisabartificialintelligence.netlify.com/">🌐 Live Website</a>
+</p>
 
-Hisab Artificial Intelligence is a web-based project focused on leveraging artificial intelligence to provide smart and efficient solutions.
+📌 About the Project
 
-Live Demo
+Hisab Artificial Intelligence is a web-based project focused on leveraging Artificial Intelligence to deliver smart, efficient, and user-friendly solutions.
 
-Visit Hisab Artificial Intelligence
+🚀 Live Demo
 
-Developed by Team Hisab Artificial Intelligence.
+Website: https://hisabartificialintelligence.netlify.com/
+
+👥 Team Members
+S.No	Name	Register Number
+1	Sharan Kumar	R25EF247
+2	Shariq Ahmed H	R25EF248
+3	Shashank M	R25EF249
+4	Shayan D A	R25EF250
+5	Shaziya Banu K	R25EF251
+🛠️ Technologies Used
+HTML5
+Artificial Intelligence
+📂 Project Structure
+text
+HisabAI/
+├── index.html
+└── README.md
+
+📄 License
+
+This project is developed for academic purposes.
+
+<p align="center">
+<b>Developed with ❤️ by Team Hisab AI</b>
+</p>
